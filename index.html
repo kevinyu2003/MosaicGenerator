@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mosaic Generator Pro</title>
+    <meta name="description" content="A premium tool to generate stunning mosaic art from your images.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="app-container">
+        <header>
+            <h1>Mosaic Generator</h1>
+            <p>Transform your images into stunning pixel art mosaics.</p>
+        </header>
+
+        <section class="workspace">
+            <div class="canvas-panel">
+                <div class="upload-overlay" id="upload-overlay">
+                    <div class="upload-content">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <p>Click or drag to upload an image</p>
+                    </div>
+                </div>
+                <!-- The canvas wrapper keeps everything strictly square visually -->
+                <div class="canvas-wrapper" id="canvas-wrapper">
+                    <!-- The actual canvas element -->
+                    <canvas id="main-canvas"></canvas>
+                </div>
+                <input type="file" id="file-input" accept="image/*" hidden>
+            </div>
+
+            <div class="controls-panel glass-panel">
+                <div class="control-group">
+                    <label>Zoom Image</label>
+                    <input type="range" id="zoom-slider" min="0.1" max="5" step="0.01" value="1">
+                </div>
+
+                <div class="control-group">
+                    <label for="resolution-select">Canvas Export Size</label>
+                    <select id="resolution-select">
+                        <option value="500">500 x 500 px</option>
+                        <option value="1000" selected>1000 x 1000 px</option>
+                        <option value="1500">1500 x 1500 px</option>
+                        <option value="2000">2000 x 2000 px</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="grid-select">Mosaic Grid Size</label>
+                    <div class="grid-presets">
+                        <button class="preset-btn" data-grid="4">4x4</button>
+                        <button class="preset-btn" data-grid="8">8x8</button>
+                        <button class="preset-btn active" data-grid="16">16x16</button>
+                        <button class="preset-btn" data-grid="32">32x32</button>
+                        <button class="preset-btn" data-grid="64">64x64</button>
+                    </div>
+                    <div class="custom-grid">
+                        <input type="number" id="custom-grid-input" min="2" max="256" placeholder="Custom (e.g. 50)">
+                        <span>blocks</span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="apply-btn">Apply Mosaic</button>
+                    <button class="btn btn-secondary" id="reset-btn" disabled>Reset Image</button>
+                    <button class="btn btn-accent" id="download-btn" disabled>Download</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
